@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  logic-tests:
+    name: SwiftSpendKit tests (macOS, no simulator)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        working-directory: SwiftSpendKit
+        run: swift test
+
+  app-build:
+    name: SwiftSpend app build (generic/platform=iOS, no simulator)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: xcodebuild build (device-generic destination, never launches a simulator)
+        run: |
+          xcodebuild \
+            -project SwiftSpend.xcodeproj \
+            -scheme SwiftSpend \
+            -destination 'generic/platform=iOS' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
