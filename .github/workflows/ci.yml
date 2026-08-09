@@ -11,7 +11,7 @@ jobs:
     name: SwiftSpendKit tests (macOS, no simulator)
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: swift test
         working-directory: SwiftSpendKit
         run: swift test
@@ -20,7 +20,7 @@ jobs:
     name: SwiftSpend app build (generic/platform=iOS, no simulator)
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate Xcode project
