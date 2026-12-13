@@ -1,9 +1,9 @@
 # SwiftSpend
 
 A personal-finance tracker for iOS: log transactions, see spending by
-category, and track a monthly budget. Built as two pieces — a pure Swift
+category, and track a monthly budget. Built as two pieces (a pure Swift
 logic package with a real test suite, and a SwiftUI/SwiftData app on top of
-it — to keep the money math testable without a simulator, a database, or a
+it) to keep the money math testable without a simulator, a database, or a
 UI.
 
 ## Why This Exists
@@ -13,9 +13,9 @@ SwiftUI view or a SwiftData model, which means the only way to check "does
 `percentUsed` handle a zero budget correctly" is to run the whole app in a
 simulator and look at a progress bar. SwiftSpend splits that math out into
 `SwiftSpendKit`, a standalone Swift package with no UI or persistence
-dependency, so every edge case — divide-by-zero budgets, month-boundary
+dependency, so every edge case (divide-by-zero budgets, month-boundary
 inclusivity, un-budgeted categories, refunds that flip a category's total
-negative — gets a real, fast, `swift test` assertion instead of a manual
+negative) gets a real, fast, `swift test` assertion instead of a manual
 tap-through.
 
 ## Architecture
@@ -52,7 +52,7 @@ presentation only.
 ## Quickstart
 
 Requires Xcode 16+ (iOS 17 SDK) and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-(`brew install xcodegen`). The `.xcodeproj` is generated, not checked in —
+(`brew install xcodegen`). The `.xcodeproj` is generated, not checked in:
 `project.yml` is the source of truth.
 
 ```bash
